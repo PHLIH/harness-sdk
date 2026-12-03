@@ -2980,6 +2980,10 @@ async def test_add_note_on_validation_exception_throughput(bedrock_client, model
         "This model's maximum context length is 202752 tokens.",
         # Nova wording (#5739)
         "Input Tokens Exceeded: Number of input tokens exceeds maximum length. Please update the input to try again.",
+        # Media limits (#6402), which the conversation manager reduces once mapped
+        "Too much media: 0 document pages + 101 images > 100",
+        "too many images and documents: 601 + 0 > 600",
+        "Request contains 101 image inputs but this model supports at most 100.",
     ],
 )
 @pytest.mark.asyncio

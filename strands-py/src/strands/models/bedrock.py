@@ -77,6 +77,12 @@ BEDROCK_CONTEXT_WINDOW_OVERFLOW_MESSAGES = [
     "prompt is too long",
     "This model's maximum context length is",
     "Input Tokens Exceeded",
+    # Per-request media limits are a context overflow too: the conversation manager can only swap the oldest
+    # images/documents for placeholders once the error is recognised as one, so without these a session that
+    # accumulates screenshots stays wedged (#6402). Bedrock Converse / ConverseStream wording, November 2026.
+    "Too much media",
+    "too many images and documents",
+    "image inputs but this model supports at most",
 ]
 
 # Bedrock reports this exact substring for the Converse incompatibility tracked in #1223.

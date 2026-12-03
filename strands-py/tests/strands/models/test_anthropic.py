@@ -1259,6 +1259,9 @@ async def test_stream_rate_limit_error(anthropic_client, model, alist):
         "...input is too long...",
         "...input length exceeds context window...",
         "...input and output tokens exceed your context limit...",
+        # Media limits (#6402), which the conversation manager reduces once mapped
+        "...Too much media: 0 document pages + 102 images > 100...",
+        "...too many images and documents: 101 + 0 > 100...",
     ],
 )
 @pytest.mark.asyncio

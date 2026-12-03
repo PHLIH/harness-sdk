@@ -249,6 +249,10 @@ class AnthropicModel(Model):
         "input is too long",
         "input length exceeds context window",
         "input and output tokens exceed your context limit",
+        # Anthropic returns the same media-limit wording as Bedrock (#6402). Matched against the lowercased
+        # error text, so these entries must stay lowercase.
+        "too much media",
+        "too many images and documents",
     }
 
     class AnthropicConfig(BaseModelConfig, total=False):
